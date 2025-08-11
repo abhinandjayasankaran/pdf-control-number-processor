@@ -1,0 +1,83 @@
+{
+  "name": "pdf-control-number-processor",
+  "version": "1.0.0",
+  "description": "PDF processor with OCR for control number extraction and document splitting",
+  "main": "src/electron/main.js",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "echo 'Linting skipped'",
+    "electron": "electron .",
+    "electron-dev": "concurrently --kill-others --success first \"npm run dev\" \"npm run wait-for-dev\"",
+    "wait-for-dev": "wait-on http://localhost:5173 && electron .",
+    "electron-dev-alt": "cross-env NODE_ENV=development concurrently \"npm run dev\" \"npm run electron-wait\"",
+    "electron-wait": "wait-on http://localhost:5173 && npm run electron",
+    "build-electron": "npm run build && electron-builder",
+    "dist": "npm run build && electron-builder --publish=never",
+    "dist-mac": "npm run build && electron-builder --mac",
+    "dist-win": "npm run build && electron-builder --win",
+    "dist-linux": "npm run build && electron-builder --linux",
+    "clean": "rm -rf dist build node_modules/.cache",
+    "reinstall": "rm -rf node_modules package-lock.json && npm install",
+    "test-electron": "electron --version",
+    "debug": "npm run dev & echo 'Vite started, now run: npm run electron' in another terminal"
+  },
+  "dependencies": {
+    "canvas": "^3.1.2",
+    "electron": "^22.0.0",
+    "fs-extra": "^11.1.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^5.4.54",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sharp": "^0.32.6",
+    "tesseract.js": "^4.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^7.6.0",
+    "electron-builder": "^24.6.4",
+    "eslint": "^8.55.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.5",
+    "vite": "^5.0.8",
+    "wait-on": "^7.0.1"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "build": {
+    "appId": "com.yourcompany.pdf-processor",
+    "productName": "PDF Control Number Processor",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "dist/**/*",
+      "src/electron/**/*",
+      "node_modules/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
